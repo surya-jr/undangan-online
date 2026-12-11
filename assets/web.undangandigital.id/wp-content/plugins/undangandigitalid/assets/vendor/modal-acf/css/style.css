@@ -1,0 +1,211 @@
+.ud-modal-wrapper{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 30px 0 30px 0;
+}
+
+.backdropModalAcf {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 98;
+    background: rgb(0, 0, 0);
+    opacity: .6;
+    overflow: hidden;
+}
+  
+.modal-acf-form {
+    z-index: 99;
+    position: relative;
+    width: 90%;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 5px;
+    border-radius: 5px;
+}
+
+.modal-acf-form img {
+    width: 100%;
+}
+
+.body-modal-acf-form {
+    width: 100%;
+    height: auto;
+    padding: 10px 25px 25px 25px;
+    background-color: #fffcfb;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    color: #FFF;
+}
+
+.body-modal-acf-form p {
+    margin-block-start: 0!important;
+    margin-block-end: 0!important;
+}
+
+.show-acf-form {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    opacity: 1;
+    transition: all 0.5s;
+}
+
+.hide-acf-form {
+    top: 0;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    transition: all 0.5s;
+}
+
+.header-modal-acf-form {
+    position: relative;
+    background-color: #9b422c;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 15px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.title-header-modal-acf-form {
+    top: 10px;
+    font-size: 14px;
+}  
+
+.tombol-close-acf-form {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    cursor: pointer;
+}
+
+.form-acf-form ul {
+    margin: 0;
+    margin-block-start: 0;
+    margin-block-end: 0;
+    padding-inline-start: 0;
+}
+.form-acf-form li {
+	padding: 0;
+	display: block;
+	list-style: none;
+    margin-bottom: 1rem;
+}
+.form-acf-form label{
+	margin:0 0 8px 0;
+	padding:0px;
+	display:block;
+	font-weight: 600;
+    font-family: Montserrat, sans-serif;
+}
+.form-acf-form input[type=text], 
+.form-acf-form input[type=radio], 
+.form-acf-form input[type=date],
+.form-acf-form input[type=datetime],
+.form-acf-form input[type=number],
+.form-acf-form input[type=search],
+.form-acf-form input[type=time],
+.form-acf-form input[type=url],
+.form-acf-form input[type=email],
+.form-acf-form textarea, 
+.form-acf-form select{
+    -webkit-appearance: auto;
+	-moz-appearance: auto;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	border:1px solid #BEBEBE;
+    border-radius: 4px;
+	padding: 12px;
+	margin:0px;
+	-webkit-transition: all 0.30s ease-in-out;
+	-moz-transition: all 0.30s ease-in-out;
+	-ms-transition: all 0.30s ease-in-out;
+	-o-transition: all 0.30s ease-in-out;
+	outline: none;	
+    font-family: Roboto;
+    font-size: 14px!important;
+    line-height: 1.15!important;
+}
+.form-acf-form input[type=text]:focus, 
+.form-acf-form input[type=date]:focus,
+.form-acf-form input[type=radio]:focus,
+.form-acf-form input[type=datetime]:focus,
+.form-acf-form input[type=number]:focus,
+.form-acf-form input[type=search]:focus,
+.form-acf-form input[type=time]:focus,
+.form-acf-form input[type=url]:focus,
+.form-acf-form input[type=email]:focus,
+.form-acf-form textarea:focus, 
+.form-acf-form select:focus{
+	-moz-box-shadow: 0 0 8px #88D5E9;
+	-webkit-box-shadow: 0 0 8px #88D5E9;
+	box-shadow: 0 0 8px #88D5E9;
+	border: 1px solid #88D5E9;
+	outline-offset: 0px!important;
+	outline: 0px!important;
+}
+
+.form-acf-form button:focus{
+    outline-offset: 0px!important;
+	outline: 0px!important;
+}
+
+.form-acf-form input[type=radio] {
+    width: auto;
+    height: auto;
+}
+
+.form-acf-form input[type=radio]:after {
+    content: none;
+}
+
+.form-acf-form .field-divided{
+	width: 49%;
+}
+
+.form-racf-formsvp .field-long{
+	width: 100%;
+}
+.form-acf-form .field-select{
+	width: 100%;
+}
+.form-acf-form .field-textarea{
+	height: 100px;
+}
+.form-acf-form button{
+	background: #4B99AD;
+	padding: 10px 15px;
+	border: none;
+	color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+}
+.form-acf-form button:hover{
+	background: #4691A4;
+	box-shadow:none;
+	-moz-box-shadow:none;
+	-webkit-box-shadow:none;
+}
+.form-acf-form button:disabled, .form-acf-form button:disabled{
+  opacity: .65!important;
+  cursor: not-allowed!important;
+}
+
+.form-acf-form .required{
+	color:red;
+}

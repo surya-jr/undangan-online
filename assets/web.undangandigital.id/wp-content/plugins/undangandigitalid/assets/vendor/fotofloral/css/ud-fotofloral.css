@@ -1,0 +1,23 @@
+.foto-floral {
+    overflow: hidden;
+    margin: auto;
+    left: 0;
+    right: 0;
+}
+
+.foto-floral > img {    
+    position: relative;
+}
+
+.landscape-foto-floral {
+    height: 100%!important;
+    width: auto!important;
+    max-width: none!important;
+    top: 0;
+    transform: translateX(-50%);
+    left: 50%;
+}
+
+.square-foto-floral {
+    
+}

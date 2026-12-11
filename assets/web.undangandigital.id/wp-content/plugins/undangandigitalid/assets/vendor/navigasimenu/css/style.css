@@ -1,0 +1,77 @@
+.ud-navmenu-container {
+    position:fixed;
+    margin: 0 0 13px;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    right: 0;
+    -webkit-transform: none;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.ud-navmenu {
+    list-style: none;
+    background-color: #966846AD;
+    border-radius: 100px 100px 100px 100px;
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.5);
+    padding: 7px 7px 7px 7px;
+    margin: 0;
+    line-height: 0;
+}
+
+.ud-navmenu li {
+    display: inline-block;  
+    margin-right: 0px;  
+}
+.ud-navmenu li:last-child {
+    margin-right: 0!important;
+}
+
+.ud-navmenu-dot-wrap {
+    display: block;
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: 100%;
+    padding: 10px;
+    -webkit-transition: all .3s ease,border .3s ease;
+    transition: all .3s ease,border .3s ease;
+}
+
+.ud-navmenu-dot {
+    font-size: 15px;
+    color: #9d7560;
+    display: block;
+    line-height: 1;
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -webkit-transition: color .3s ease,border .3s ease;
+    transition: color .3s ease,border .3s ease;
+}
+
+.ud-navmenu-dot i {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    display: block;
+    text-align: center;
+}
+
+
+.ud-navmenu-item-active {
+    background-color: #deb08e;
+}
+
+.ud-navmenu-item-active .ud-navmenu-dot {
+    color: #935324;
+}
+
+.ud-navmenu-item a {
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}

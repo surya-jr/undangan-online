@@ -1,0 +1,260 @@
+.backdropModal {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background: rgba(0,0,0,.4);
+    z-index: 98;
+    overflow: hidden;
+}
+
+.amplop-digital {
+    width: 100%;
+}
+
+.gift_accordion_item {
+    margin: 10px auto;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.gift_accordion_item .gift_accordion_title {
+    position: relative;
+    display: block;
+    padding: 10px 60px 10px 15px;
+    color: #202020;
+    font-size: 14px;
+    text-decoration: none;
+    background-color: #eaeaea;
+    border-radius: 3px;
+    -webkit-transition: background-color 0.2s;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    border-radius: 20px;
+}
+.gift_accordion_item .gift_accordion_title:hover {
+    background-color: #cfcbcb;
+    transition: all 0.5s ease-out;
+}
+.gift_accordion_item .gift_accordion_active {
+    background-color: #c7c3c3;
+}
+
+.gift_accordion_item .gift_accordion_content {
+    padding: 10px;
+    margin-bottom: 2px;
+    font-size: 14px;
+    display: none;
+    background-color: #fff;
+}
+
+.gift_accordion_content {
+    border-radius: 10px;
+}
+
+.kartu {
+    margin: 10px 0;
+    min-width: 250px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    z-index: 1;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+    position: relative;
+    background-image: url(../images/kartu-091020221659.jpg);
+    background-position: center;
+    background-size: cover;
+    box-shadow: 2px 2px 5px -2px rgb(0 0 0 / 50%);
+}
+
+.logo-bank {
+    float: right;
+    padding: 20px 25px 0 0;
+}
+
+.isi-kartu {
+    padding: 50px 25px 25px 20px;
+    margin: 0 0 20px 0;
+    text-align: left;
+}
+
+.isi-kartu-ewallet {
+    padding: 40px 25px 40px 30px;
+    margin: 0 0 20px 0;
+    text-align: left;
+}
+
+.isi-kartu-alamatkado {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.copy-alamat {
+    padding: 3px 10px;
+    background-color: #01010170;
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 11px;
+    border-radius: 5px;
+    backdrop-filter: blur(5px);
+    text-shadow: -0.5px -0.5px 0 rgb(255 255 255 / 30%), 0.5px 0.5px 0.5px rgb(0 0 0 / 80%);
+}
+
+.copy-button {
+    justify-content: space-between;
+    padding: 3px 10px;
+    float: left;
+    background-color: #01010170;
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 11px;
+    border-radius: 5px;
+    backdrop-filter: blur(5px);
+    text-shadow: -0.5px -0.5px 0 rgb(255 255 255 / 30%), 0.5px 0.5px 0.5px rgb(0 0 0 / 80%);
+}
+
+/* @media (prefers-color-scheme: dark) {
+    .kartu {
+        background-image: url(../images/kartu-dark-091020221660.jpg);
+    }
+} */
+
+@media (min-width: 481px) {
+  
+    .modal-gift {
+        z-index: 99;
+        position: fixed;
+        width: 380px;
+        height: 100vh;
+        right: 0;
+        top: 0;
+        transform: translatex(100%);
+    }
+
+    .show-gift {
+        transform: translatex(0%);
+        transition: .4s ease-in-out;
+    }
+    
+    .hide-gift {
+        transform: translatex(100%);
+        transition: .4s ease-in-out;
+    }
+
+    .modal-body-gift {
+        width: 100%;
+        height: calc(100% - 45px);
+        overflow-y: scroll;
+        background-color: #fff;
+        padding: 10px;
+    }
+
+    .modal-header-gift {
+        width: 100%;
+        height: 45px;
+        background-color: #202020;
+        color: #fff;
+        text-align: center;
+        padding: 5px;
+        display: flex;
+    }
+    
+    .modal-header-gift::before, .judul-header, .tombol-close {
+        content: '';
+        flex-basis: 5%;
+    }
+    
+    .judul-header {
+        text-align: center;
+        flex-basis: 90%;
+    }  
+    .tombol-close {
+        flex: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-basis: 5%;
+        padding-right: 10px;
+    }
+    
+    .modal-body-gift::-webkit-scrollbar {
+        width: 0px;
+        background: transparent; /* make scrollbar transparent */
+    }
+
+}
+
+@media (max-width: 480px) {
+  
+    .modal-gift {
+        z-index: 99;
+        position: fixed;
+        left: 0;
+        width: 100%;
+        height: 80vh;
+        bottom: 0;
+        transform: translatey(100%);
+    }
+
+    .show-gift {
+        transform: translatey(0%);
+        transition: 1000ms cubic-bezier(0.96, 0.33, 0, 1) 0s;
+    }
+    
+    .hide-gift {
+        transform: translatey(100%);
+        transition: 1000ms cubic-bezier(0.96, 0.33, 0, 1) 0s;
+    }
+
+    .modal-body-gift {
+        width: 100%;
+        height: calc(100% - 45px);
+        overflow-y: scroll;
+        background-color: #fff;
+        padding: 10px;
+    }
+
+    .modal-header-gift {
+        width: 100%;
+        height: 45px;
+        background-color: #202020;
+        color: #fff;
+        text-align: center;
+        display: flex;
+    }
+    
+    .modal-header-gift::before, .judul-header, .tombol-close {
+        content: '';
+        flex-basis: 5%;
+    }
+    
+    .judul-header {
+        text-align: center;
+        flex-basis: 90%;
+    }  
+    .tombol-close {
+        flex: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-basis: 5%;
+        padding-right: 10px;
+    }
+    
+    .modal-body-gift::-webkit-scrollbar {
+        width: 0px;
+        background: transparent; /* make scrollbar transparent */
+    }
+  
+}
