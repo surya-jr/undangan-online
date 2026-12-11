@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Foto Undangan</title>
+<style>
+  :root{--bg:#2b1a10;--card:#3d2716;--line:#5a3c24;--gold:#d8b25e;--text:#f3e6cf;--muted:#c2a98a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;z-index:5;background:#22140b;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  header h1{font-size:18px;margin:0 auto 0 0;color:var(--gold)}
+  button,.btn{font:inherit;font-size:14px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 14px;border-radius:8px;cursor:pointer}
+  button.primary{background:var(--gold);color:#2b1a10;font-weight:600}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  main{max-width:1100px;margin:0 auto;padding:20px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;line-height:1.6;color:var(--muted)}
+  .intro b{color:var(--text)}
+  #status{margin:14px 0;font-size:14px;color:var(--muted);min-height:20px}
+  h2{font-size:15px;color:var(--gold);margin:26px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .slot.changed{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .thumb{aspect-ratio:3/4;background:#1a0f08 center/cover no-repeat;position:relative;cursor:pointer}
+  .thumb:hover::after{content:"Klik / taruh foto di sini";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);font-size:13px}
+  .thumb.drag{outline:3px dashed var(--gold);outline-offset:-6px}
+  .meta{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .meta span{font-size:13px}
+  .meta small{color:var(--gold);font-size:11px}
+  .meta button{padding:4px 8px;font-size:12px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Admin Foto Undangan</h1>
+  <button id="btnOpen" class="primary">Buka file undangan</button>
+  <button id="btnPreview" disabled>Pratinjau</button>
+  <button id="btnSave" class="primary" disabled>Simpan</button>
+  <input id="fileHtml" type="file" accept=".html,.htm" class="hidden">
+  <input id="fileImg" type="file" accept="image/*" class="hidden">
+</header>
+<main>
+  <div class="intro">
+    <b>Cara pakai:</b> klik <b>Buka file undangan</b> dan pilih <b>javanese-umber.html</b>.
+    Klik foto mana pun (atau seret foto ke kotaknya) untuk menggantinya, lalu klik <b>Simpan</b>.
+    Foto otomatis diperkecil (maks. 1600 px) dan disimpan langsung di dalam file undangan,
+    jadi cukup bagikan satu file HTML itu saja.
+  </div>
+  <div id="status"></div>
+  <div id="slots"></div>
+</main>
+<script>
+const ORDER = [
+  ['cover','Sampul'],['utama','Foto utama'],['mempelai','Mempelai'],
+  ['save_the_date','Save the Date'],['timelinestory','Our Story'],
+  ['gallery','Galeri'],['penutup','Penutup']
+];
+const MAX_SIDE = 1600, QUALITY = 0.85;
+
+let doc = null, fileHandle = null, fileName = 'javanese-umber.html', slots = [], changed = new Set(), pending = new Map(), target = null;
+const $ = id => document.getElementById(id);
+const status = (t) => $('status').textContent = t;
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const dataRe = id => new RegExp('data:image/[a-z+]+;foto=' + esc(id) + ';base64,[A-Za-z0-9+/=]+', 'g');
+
+function currentValue(slot){
+  const m = doc.match(dataRe(slot.id));
+  return m ? m[0] : slot.url;
+}
+
+function loadDoc(text, name){
+  const m = text.match(/<script type="application\/json" id="foto-slots">([\s\S]*?)<\/script>/);
+  if(!m){ status('File ini tidak punya daftar slot foto. Pastikan yang dibuka adalah javanese-umber.html.'); return; }
+  doc = text; fileName = name || fileName; changed.clear(); pending.clear();
+  slots = JSON.parse(m[1]);
+  render();
+  $('btnPreview').disabled = false; $('btnSave').disabled = false;
+  status(`Terbuka: ${fileName} — ${slots.length} foto.`);
+}
+
+function render(){
+  const box = $('slots'); box.innerHTML = '';
+  for(const [key, title] of ORDER){
+    const group = slots.filter(s => s.id.startsWith(key));
+    if(!group.length) continue;
+    const h = document.createElement('h2'); h.textContent = title; box.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'grid'; box.appendChild(grid);
+    for(const s of group){
+      const el = document.createElement('div');
+      el.className = 'slot' + (changed.has(s.id) ? ' changed' : '');
+      el.innerHTML = `<div class="thumb"></div><div class="meta"><span>${s.label}${changed.has(s.id)?' <small>• diganti</small>':''}</span>${currentValue(s)!==s.url?'<button title="Kembalikan foto bawaan template">Reset</button>':''}</div>`;
+      const th = el.querySelector('.thumb');
+      const cv = currentValue(s);
+      // foto bawaan di folder undangan berdiri-sendiri: tampilkan dari folder itu
+      th.style.backgroundImage = `url("${cv.startsWith('assets/') ? 'undangan-surya-dewi/' + cv : cv}")`;
+      th.onclick = () => { target = s; $('fileImg').value=''; $('fileImg').click(); };
+      th.ondragover = e => { e.preventDefault(); th.classList.add('drag'); };
+      th.ondragleave = () => th.classList.remove('drag');
+      th.ondrop = e => { e.preventDefault(); th.classList.remove('drag'); const f = e.dataTransfer.files[0]; if(f) replace(s, f); };
+      const rb = el.querySelector('.meta button');
+      if(rb) rb.onclick = () => setValue(s, s.url);
+      grid.appendChild(el);
+    }
+  }
+}
+
+// Ganti foto sebuah slot di teks HTML mana pun (tanpa menyentuh daftar slot/manifest)
+function applyTo(text, slot, val){
+  const m = text.match(dataRe(slot.id));
+  const old = m ? m[0] : slot.url;
+  const re = /<script type="application\/json" id="foto-slots">[\s\S]*?<\/script>/;
+  const man = text.match(re)[0];
+  const [a, b] = text.split(man);
+  return a.split(old).join(val) + man + b.split(old).join(val);
+}
+
+function setValue(slot, val){
+  doc = applyTo(doc, slot, val);
+  pending.set(slot.id, {slot, val});
+  changed.add(slot.id); render();
+  status(`${slot.label} diganti. Jangan lupa klik Simpan.`);
+}
+
+async function replace(slot, file){
+  if(!file.type.startsWith('image/')){ status('File yang dipilih bukan gambar.'); return; }
+  status('Memproses foto…');
+  const img = await createImageBitmap(file);
+  const r = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const b64 = c.toDataURL('image/jpeg', QUALITY).split(',')[1];
+  setValue(slot, `data:image/jpeg;foto=${slot.id};base64,${b64}`);
+}
+
+$('btnOpen').onclick = async () => {
+  if(window.showOpenFilePicker){
+    try{
+      [fileHandle] = await showOpenFilePicker({types:[{description:'Undangan HTML',accept:{'text/html':['.html','.htm']}}]});
+      const f = await fileHandle.getFile(); loadDoc(await f.text(), f.name); return;
+    }catch(e){ if(e.name==='AbortError') return; fileHandle = null; }
+  }
+  $('fileHtml').click();
+};
+$('fileHtml').onchange = async e => { const f = e.target.files[0]; if(f){ fileHandle = null; loadDoc(await f.text(), f.name); } };
+$('fileImg').onchange = e => { const f = e.target.files[0]; if(f && target) replace(target, f); };
+
+$('btnPreview').onclick = () => {
+  const url = URL.createObjectURL(new Blob([doc], {type:'text/html'}));
+  window.open(url, '_blank');
+};
+
+$('btnSave').onclick = async () => {
+  try{
+    if(fileHandle){
+      // Baca ulang file terbaru dari disk, lalu terapkan hanya perubahan foto,
+      // supaya perubahan lain di file (teks, gaya, dll.) tidak tertimpa.
+      let fresh = await (await fileHandle.getFile()).text();
+      const fm = fresh.match(/<script type="application\/json" id="foto-slots">([\s\S]*?)<\/script>/);
+      if(!fm) throw new Error('daftar slot foto tidak ditemukan di file terbaru');
+      const freshSlots = JSON.parse(fm[1]);
+      for(const {slot, val} of pending.values()){
+        const fs = freshSlots.find(x => x.id === slot.id);
+        if(fs) fresh = applyTo(fresh, fs, val);
+      }
+      const w = await fileHandle.createWritable(); await w.write(fresh); await w.close();
+      doc = fresh; slots = freshSlots; pending.clear();
+      status(`Tersimpan langsung ke ${fileName}. Refresh undangan di browser untuk melihat hasilnya.`);
+    }else{
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([doc], {type:'text/html'}));
+      a.download = fileName; a.click();
+      status(`File ${fileName} diunduh. Pakai file hasil unduhan itu sebagai undangan baru.`);
+    }
+    changed.clear(); render();
+  }catch(e){ if(e.name!=='AbortError') status('Gagal menyimpan: ' + e.message); }
+};
+
+window.onbeforeunload = e => { if(changed.size){ e.preventDefault(); e.returnValue=''; } };
+</script>
+</body>
+</html>
