@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Admin Foto Undangan</title>
+<script src="auth.js"></script>
 <style>
   :root{--bg:#2b1a10;--card:#3d2716;--line:#5a3c24;--gold:#d8b25e;--text:#f3e6cf;--muted:#c2a98a}
   *{box-sizing:border-box}
@@ -37,6 +39,7 @@
   <button id="btnOpen" class="primary">Buka file undangan</button>
   <button id="btnPreview" disabled>Pratinjau</button>
   <button id="btnSave" class="primary" disabled>Simpan</button>
+  <button onclick="AuthAdmin.keluar()">Keluar</button>
   <input id="fileHtml" type="file" accept=".html,.htm" class="hidden">
   <input id="fileImg" type="file" accept="image/*" class="hidden">
 </header>

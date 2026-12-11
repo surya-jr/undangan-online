@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Kirim Undangan — Surya &amp; Dewi</title>
+<script src="auth.js"></script>
 <style>
   :root{--bg:#3b2618;--card:#553825;--gold:#d8b46a;--cream:#f6e7c8;--muted:#c9b48f}
   *{box-sizing:border-box}
@@ -31,7 +33,10 @@
 </head>
 <body>
 <main>
-  <h1>Kirim Undangan</h1>
+  <div class="row" style="justify-content:space-between">
+    <h1>Kirim Undangan</h1>
+    <button class="sec" onclick="AuthAdmin.keluar()">Keluar</button>
+  </div>
   <p class="sub">Tulis daftar tamu, lalu kirim link undangan yang sudah berisi nama masing-masing.</p>
 
   <section>
