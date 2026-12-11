@@ -12,8 +12,8 @@
 (function () {
   const KONFIG = {
     user: 'surya',
-    salt: '279458b701474c8922366fb4d9ea211b',
-    hash: '52766f9633b5f8d21bd4c8b51f96138c2cdc0b4f524dfd731e334d2bf1512b86'
+    salt: '082b2ffe684d3ce6189e7345a6f3c3ce',
+    hash: '4b26f1cf2b08a9020cfadb674d2655327b1e1d1771e8b01a632ab19e598c956d'
   };
   const ITERASI = 200000;
   const KUNCI = 'admin-undangan-auth';
