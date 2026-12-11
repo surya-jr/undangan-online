@@ -1,0 +1,7 @@
+# File sumber lagu (video lagu penuh) — tidak dipakai undangan, jangan diunggah
+*.mp4
+
+# File sistem
+Thumbs.db
+desktop.ini
+.DS_Store
